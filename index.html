@@ -1,27 +1,45 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Korvy: private Android launcher</title><meta name="description" content="A fast, private Android home screen with an optional assistant that runs on your phone. Open source, no tracking.">
+<title>Korvy: private Android launcher</title><meta name="description" content="A fast, private Android home screen with an optional AI assistant that runs on your phone. Open source, no tracking.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
 </head><body><div class="wrap">
 <header><img src="/icon.svg" alt=""><a class="brand" href="/">Korvy</a>
-<nav><a href="/privacy">Privacy</a><a href="https://github.com/korvy-app">GitHub</a></nav></header>
+<nav><a href="#features">Features</a><a href="/privacy">Privacy</a><a href="https://github.com/korvy-app/korvy">GitHub</a></nav></header>
 <section class="hero"><div>
 <div class="bar"></div>
 <h1>Your phone's home screen, private by design.</h1>
-<p class="lead">Korvy is a fast, clean Android launcher with an optional assistant that runs entirely on your phone. No accounts, no ads, no tracking.</p>
+<p class="lead">Korvy is a fast, clean Android launcher with an optional AI assistant that runs entirely on your phone. No accounts, no ads, no tracking.</p>
 <div class="buttons">
 <a class="btn soon" href="#">Google Play (soon)</a>
 <a class="btn alt soon" href="#">F-Droid (soon)</a>
-<a class="btn alt" href="https://github.com/korvy-app">Source on GitHub</a>
-</div></div>
-<div class="shots"><img src="/shot-home.png" alt="Korvy home screen with folders"><img src="/shot-assistant.png" alt="Korvy assistant answering weather, stock and maths questions"></div>
+<a class="btn alt" href="https://github.com/korvy-app/korvy">Source on GitHub</a>
+</div>
+<p class="langs">In English, Español, Português (Brasil), Français and Deutsch.</p></div>
+<div class="shots"><img src="/shots/home.jpg" alt="Korvy home screen with a clock, apps, a folder and the search bar" width="230" height="498"><img src="/shots/assistant.jpg" alt="Korvy's assistant listing what it can do and answering a question" width="230" height="498"></div>
 </section>
-<section class="grid">
-<div class="card"><h3>Private by design</h3><p>No accounts, analytics or crash reporting, and no Korvy server. Online extras like the weather stay off until you turn each one on.</p></div>
-<div class="card"><h3>Fast on any phone</h3><p>Instant on older phones. Search apps by initials or with typos, plus contacts, a calculator and your choice of search engine.</p></div>
-<div class="card"><h3>An assistant that stays home</h3><p>Pick a small AI model that runs on the phone. It opens apps, texts and calls (always asking first), sets alarms and checks the weather.</p></div>
-<div class="card"><h3>Teach it your way</h3><p>"When I say goodnight, set a timer and play rain sounds." Your phrases and nicknames live in an encrypted notebook on the phone.</p></div>
-<div class="card"><h3>Hide and lock apps</h3><p>Hide apps, or hide and lock them behind your fingerprint or PIN. Folders, widgets and your own backgrounds.</p></div>
-<div class="card"><h3>Open source</h3><p>GPLv3. Free on F-Droid with everything included; on Google Play a one-time Pro unlock supports development.</p></div>
+
+<section class="grid" id="features">
+<div class="card"><h3>Private by design</h3><p>No accounts, analytics or crash reporting, and no Korvy server. Online extras like weather or search suggestions stay off until you turn each one on, and the app shows exactly which sites each one contacts.</p></div>
+<div class="card"><h3>Fast on any phone</h3><p>Instant on older phones, with lighter effects where they'd slow things down. Search finds apps by initials or with typos, plus contacts, a calculator and your choice of search engine.</p></div>
+<div class="card"><h3>Smart app search</h3><p>Tap search and the apps you're most likely to want are already at the top, learned on the phone from the time of day. Optional suggestions from DuckDuckGo, Brave or Startpage as you type.</p></div>
+<div class="card"><h3>A home screen that fits</h3><p>Swipe between pages, add widgets and move or resize them, group apps into folders. The grid fits your screen, from small phones to tablets, or pick your own columns and rows.</p></div>
+<div class="card"><h3>An assistant that stays home</h3><p>Choose a small AI model (Gemma, Qwen, SmolLM or your own from Hugging Face) that runs on the phone. It opens apps, texts and calls (always asking first), sets alarms and timers, and answers questions.</p></div>
+<div class="card"><h3>It can read the screen, if you let it</h3><p>Hold the power button over an article or message and ask "summarize this". Only when you call it, never for hidden apps, and passwords are always skipped.</p></div>
+<div class="card"><h3>Teach it your way</h3><p>"When I say goodnight, set a timer and play rain sounds." Your phrases and nicknames live in an encrypted notebook on the phone. Speak to it with offline speech recognition and natural voices.</p></div>
+<div class="card"><h3>Hide and lock apps</h3><p>Hide apps, or hide and lock them behind your fingerprint or PIN. Hidden apps never show up in search, suggestions or the assistant.</p></div>
+<div class="card"><h3>Open source</h3><p>GPLv3. Free on F-Droid with everything included. On Google Play, a one-time Pro unlock (with a free 7-day trial) supports development.</p></div>
 </section>
-<footer>Korvy™ is open source (GPLv3). No ads, no tracking, no cookies, and this site has no analytics either. <a href="/privacy">Privacy policy</a></footer></div></body></html>
+
+<section class="gallery">
+<h2>A closer look</h2>
+<div class="strip">
+<figure><img src="/shots/search.jpg" alt="Search showing apps, the assistant and web suggestions" loading="lazy" width="200" height="433"><figcaption>Search</figcaption></figure>
+<figure><img src="/shots/folder.jpg" alt="An open folder on the home screen" loading="lazy" width="200" height="433"><figcaption>Folders</figcaption></figure>
+<figure><img src="/shots/hide-and-lock.jpg" alt="App menu with Hide and Hide and lock" loading="lazy" width="200" height="433"><figcaption>Hide and lock</figcaption></figure>
+<figure><img src="/shots/models.jpg" alt="Model list with sizes and licenses" loading="lazy" width="200" height="433"><figcaption>Pick your model</figcaption></figure>
+<figure><img src="/shots/grid.jpg" alt="Home screen grid settings" loading="lazy" width="200" height="433"><figcaption>Grid that fits</figcaption></figure>
+<figure><img src="/shots/online-features.jpg" alt="Online features, each with its own switch and the sites it contacts" loading="lazy" width="200" height="433"><figcaption>Every online feature is opt-in</figcaption></figure>
+</div>
+</section>
+
+<footer>Korvy™ is open source (GPLv3). No ads, no tracking, no cookies, and this site has no analytics either. <a href="/privacy">Privacy policy</a> · <a href="https://github.com/korvy-app/korvy/issues">Report a bug</a> · <a href="mailto:support@korvy.app">support@korvy.app</a></footer></div></body></html>

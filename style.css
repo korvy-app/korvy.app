@@ -32,3 +32,13 @@ th, td { overflow-wrap:anywhere; }
 .doc, main { min-width:0; }
 th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #3a3f61; vertical-align: top; }
 @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } header nav { gap:12px; } }
+.langs { color: var(--muted); font-size: 14px; margin: 18px 0 0; }
+.shots img { height: auto; }
+.gallery { padding-bottom: 60px; }
+.gallery h2 { color: var(--cream); margin: 0 0 18px; }
+.strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.strip figure { margin: 0; text-align: center; }
+.strip img { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,.4); }
+.strip figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+@media (max-width: 900px) { .strip { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 480px) { .strip { grid-template-columns: repeat(2, 1fr); } }

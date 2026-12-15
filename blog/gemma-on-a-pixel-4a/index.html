@@ -12,7 +12,7 @@
 <p>My test phone is a Pixel 4a from 2020: a Snapdragon 730G with 2 fast cores and 6 slow ones, and 6 GB of RAM. If it works there, it works on most phones people still carry. Here's what it took.</p>
 
 <h2>The engine: llama.cpp</h2>
-<p>Korvy uses <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>, pinned to one release and called through a small JNI bridge (load, complete, stop, unload). One engine runs every model, it needs no Google code (so the same assistant works in the build for F-Droid), and it reads standard GGUF files, so people can also add their own model from Hugging Face. ggml picks the best CPU code for the phone at runtime. The cost: the app grew from about 2 MB to 11 MB.</p>
+<p>Korvy uses <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>, pinned to one release and called through a small JNI bridge (load, complete, stop, unload). One engine runs every model, it needs no Google code (so the same assistant works in the open-source build without Google code, coming to F-Droid in 2027), and it reads standard GGUF files, so people can also add their own model from Hugging Face. ggml picks the best CPU code for the phone at runtime. The cost: the app grew from about 2 MB to 11 MB.</p>
 
 <h2>Rule 1: the home screen never holds the model</h2>
 <p>A launcher has to open instantly, every time, and Android kills the biggest apps first when memory runs low. So the model lives in a separate process that starts only when you use the assistant, and quits two minutes after you stop. Measured on the 4a while it answered a question:</p>
@@ -72,6 +72,6 @@
 </ul>
 
 <h2>Try it</h2>
-<p>Korvy is free on <a href="https://play.google.com/store/apps/details?id=app.korvy.launcher">Google Play</a>, and the source is on <a href="https://github.com/korvy-app/korvy">GitHub</a> (GPLv3). The full model comparison is in <a href="https://github.com/korvy-app/korvy/blob/main/docs/models.md">docs/models.md</a>. I'd love to hear what you'd want an on-device assistant to do next.</p>
+<p>Korvy is free on <a href="https://play.google.com/store/apps/details?id=app.korvy.launcher">Google Play</a> (F-Droid is planned for 2027), and the source is on <a href="https://github.com/korvy-app/korvy">GitHub</a> (GPLv3). The full model comparison is in <a href="https://github.com/korvy-app/korvy/blob/main/docs/models.md">docs/models.md</a>. I'd love to hear what you'd want an on-device assistant to do next.</p>
 </main>
 <footer>Korvy™ is open source (GPLv3). No ads, no tracking, no cookies, and this site has no analytics either. <a href="/privacy">Privacy policy</a> · <a href="https://github.com/korvy-app/korvy/issues">Report a bug</a> · <a href="mailto:support@korvy.app">support@korvy.app</a></footer></div></body></html>

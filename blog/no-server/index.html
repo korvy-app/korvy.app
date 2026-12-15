@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An Android launcher with no server: what we gave up for privacy · Korvy</title><meta name="description" content="Korvy has no analytics, no crash reporting, no accounts and no server. Here's what that costs, and why it's worth it.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+</head><body><div class="wrap">
+<header><img src="/icon.svg" alt=""><a class="brand" href="/">Korvy</a>
+<nav><a href="/blog/">Blog</a><a href="/privacy">Privacy</a><a href="https://github.com/korvy-app/korvy">GitHub</a></nav></header>
+<main class="doc">
+<h1>An Android launcher with no server: what we gave up for privacy</h1>
+<p><em>December 2026</em></p>
+<p>Your launcher sees more of your life than almost any other app: every app you open, when you open it, what you search for, who you text. So Korvy was built around one rule: <strong>nothing about you leaves your phone.</strong> No analytics, no crash reporting, no accounts, no ads, and no Korvy server at all. There's nothing for the app to report to.</p>
+<p>That rule has real costs. Here they are, honestly.</p>
+
+<h2>1. No crash reports</h2>
+<p>Most apps include a crash reporter that sends a stack trace when something breaks. Korvy doesn't. The only crash signal is Google Play's Android vitals, which Android collects on its own (there's no code for it in the app), and it shows counts, not details.</p>
+<p>So bugs are found the slow way: testing on real phones before every release, a "Report a problem" button that opens an email you can read before sending, GitHub Issues, and testers who tell me when something looks wrong. One example: Android's regular-expression engine rejects a pattern that the desktop Java engine accepts. The unit tests passed; only testing on the Pixel 4a caught the crash.</p>
+
+<h2>2. No idea how people use it</h2>
+<p>I don't know which features people use, how often the assistant is opened, or where people give up. There are no funnels and no A/B tests. Decisions come from what people write to me, from reviews, and from my own use. It's slower, but every feature has to be good enough that people ask for it.</p>
+
+<h2>3. No cloud backup or sync</h2>
+<p>Korvy's data is kept out of Android's backups on purpose: your hidden apps, your search history and the assistant's notes would otherwise end up in a cloud backup. The cost is that a new phone means setting up your home screen again. For an app whose job includes hiding apps, "hidden" has to mean hidden everywhere, including backups.</p>
+
+<h2>4. A smaller AI</h2>
+<p>A cloud model is bigger and faster than anything a phone can run. Korvy's assistant runs a small model (Gemma, Qwen, SmolLM, or your own) on your phone instead. It takes a few seconds to answer and knows less. In exchange, your questions, your contacts and the screen it reads for you never go to an AI company. (How that works on a 2020 phone: <a href="/blog/gemma-on-a-pixel-4a/">Running Gemma on a Pixel 4a</a>.)</p>
+
+<h2>5. No accounts</h2>
+<p>There's nothing to sign in to. The optional Pro unlock is bought through Google Play, and Korvy only learns whether it's unlocked. The open-source build has no Google code and everything unlocked.</p>
+
+<h2>6. Online features have to stand on their own</h2>
+<p>Korvy works offline. Weather, news, stock prices, quick answers, search suggestions and model downloads are each behind their own switch, all off by default. All network access goes through one gate in the code, with a list of the only sites each feature may contact, and the Settings screen shows that list. Without a Korvy server in the middle, the services you turn on (for example Open-Meteo for weather) see your IP address, just as your browser would. Korvy sends them nothing else: no identifiers, no account.</p>
+
+<h2>7. No remote control</h2>
+<p>Korvy can't change anything on your phone from afar: no remote config, no feature flags, no "phone home". Every change is a normal app update you can see.</p>
+
+<h2>What we got in return</h2>
+<ul>
+<li><strong>Nothing to breach.</strong> A server holding launcher data would be a target. Korvy has none, so there's nothing to leak, subpoena or sell.</li>
+<li><strong>Speed.</strong> No tracking SDKs to start up. The home screen opens from cold in about 0.3 seconds on the Pixel 4a.</li>
+<li><strong>Trust you can check.</strong> The code is open source. On GrapheneOS you can even turn off network access for Korvy entirely, and everything except the online features keeps working.</li>
+<li><strong>No servers to pay for</strong>, so the app doesn't need ads or your data to keep running.</li>
+</ul>
+
+<h2>Is it worth it?</h2>
+<p>For a launcher, I think so. It's the one app that sees everything else you do. If you'd make the same trade, Korvy is free on <a href="https://play.google.com/store/apps/details?id=app.korvy.launcher">Google Play</a>, and the source is on <a href="https://github.com/korvy-app/korvy">GitHub</a>. The <a href="/privacy">privacy policy</a> lists exactly what each online feature sends.</p>
+</main>
+<footer>Korvy™ is open source (GPLv3). No ads, no tracking, no cookies, and this site has no analytics either. <a href="/privacy">Privacy policy</a> · <a href="https://github.com/korvy-app/korvy/issues">Report a bug</a> · <a href="mailto:support@korvy.app">support@korvy.app</a></footer></div></body></html>

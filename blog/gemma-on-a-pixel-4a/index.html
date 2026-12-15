@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running Gemma on a Pixel 4a inside a home screen app · Korvy</title><meta name="description" content="How Korvy runs Gemma 4 E2B with llama.cpp on a 2020 Pixel 4a: process isolation, model choice, and getting the first answer from 23 seconds to under 3.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+</head><body><div class="wrap">
+<header><img src="/icon.svg" alt=""><a class="brand" href="/">Korvy</a>
+<nav><a href="/blog/">Blog</a><a href="/privacy">Privacy</a><a href="https://github.com/korvy-app/korvy">GitHub</a></nav></header>
+<main class="doc">
+<h1>Running Gemma on a Pixel 4a inside a home screen app</h1>
+<p><em>December 2026</em></p>
+<p>Korvy is an open-source Android launcher with an optional assistant. The assistant's language model runs entirely on the phone: no account, no API key, and your questions never go to an AI company. It works in airplane mode.</p>
+<p>My test phone is a Pixel 4a from 2020: a Snapdragon 730G with 2 fast cores and 6 slow ones, and 6 GB of RAM. If it works there, it works on most phones people still carry. Here's what it took.</p>
+
+<h2>The engine: llama.cpp</h2>
+<p>Korvy uses <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>, pinned to one release and called through a small JNI bridge (load, complete, stop, unload). One engine runs every model, it needs no Google code (so the same assistant works in the build for F-Droid), and it reads standard GGUF files, so people can also add their own model from Hugging Face. ggml picks the best CPU code for the phone at runtime. The cost: the app grew from about 2 MB to 11 MB.</p>
+
+<h2>Rule 1: the home screen never holds the model</h2>
+<p>A launcher has to open instantly, every time, and Android kills the biggest apps first when memory runs low. So the model lives in a separate process that starts only when you use the assistant, and quits two minutes after you stop. Measured on the 4a while it answered a question:</p>
+<table>
+<tr><th>Process</th><th>Memory (PSS)</th></tr>
+<tr><td>Home screen</td><td>~130 MB</td></tr>
+<tr><td>Assistant, with Gemma 4 E2B loaded</td><td>~3.0 GB</td></tr>
+</table>
+<p>When the assistant process goes away, the home screen is back to being a small app, and Android has no reason to kill it.</p>
+
+<h2>Rule 2: use less of the model</h2>
+<p>Small models are slow and sometimes wrong, so Korvy only asks the model when plain code can't do the job:</p>
+<ul>
+<li>Maths is always done in code. Small models get arithmetic wrong.</li>
+<li>Common requests like "open camera", "timer 10 minutes" or "weather" are handled by a plain parser in milliseconds.</li>
+<li>For everything else, the model may only answer with a small JSON action like <code>{"action": "...", "arg": "..."}</code>, enforced by a llama.cpp grammar (GBNF). It can't ramble or invent a format.</li>
+<li>Results (weather, timers, messages) are written by code, not by a second pass through the model.</li>
+</ul>
+
+<h2>Choosing a model: 15 tested</h2>
+<p>I scored 15 small models on Korvy's real system prompt and grammar: 44 requests in English and Spanish, phrased the way people talk. "Right" meant the correct action <em>and</em> the key detail (who, where, what time). Speed comes from llama-bench on the 4a, using the same llama.cpp build as the app. Only models whose licence allows commercial use were considered. A few of the results:</p>
+<table>
+<tr><th>Model (4-bit)</th><th>Right (of 44)</th><th>Load</th><th>Read (tok/s)</th><th>Write (tok/s)</th></tr>
+<tr><td>Qwen 3.5 4B</td><td>42</td><td>20.4 s</td><td>19</td><td>3.2</td></tr>
+<tr><td><strong>Gemma 4 E2B (QAT)</strong></td><td><strong>40</strong></td><td>6.0 s</td><td>98</td><td>6.9</td></tr>
+<tr><td>SmolLM3 3B</td><td>40</td><td>11.3 s</td><td>27</td><td>5.6</td></tr>
+<tr><td>Qwen 2.5 1.5B</td><td>37</td><td>6.3 s</td><td>59</td><td>10.8</td></tr>
+<tr><td>Gemma 3 1B</td><td>32</td><td>4.2 s</td><td>42</td><td>12.6</td></tr>
+<tr><td>Llama 3.2 1B</td><td>21</td><td>5.2 s</td><td>82</td><td>13.2</td></tr>
+<tr><td>Qwen 2.5 0.5B</td><td>21</td><td>2.2 s</td><td>79</td><td>24.1</td></tr>
+</table>
+<p>Gemma 4 E2B became the default. It was nearly as accurate as the best 4B model while reading prompts five times faster, and its file is 3.3 GB, which fits on a 6 GB phone. Google's quantization-aware (QAT) 4-bit file was as accurate as the regular 4-bit one and read prompts about 30% faster. Below about 1.5B parameters, models were simply wrong too often to trust with "text Mom I'm running late".</p>
+
+<h2>From 23 seconds to under 3</h2>
+<p>The first version was usable but painful. With Qwen 2.5 1.5B, the first question after opening the assistant took about <strong>23 seconds</strong> to the first word. Three causes, three fixes:</p>
+<ol>
+<li><strong>The wrong cores.</strong> Android had placed the assistant process in a CPU group that left out one of the two fast cores. Binding it as an important service puts it with the app on screen, with both fast cores.</li>
+<li><strong>The wrong number of threads.</strong> Four threads mixed fast and slow cores, and the slow ones held back the fast ones. Writing tokens is fastest on the 2 fast cores alone (10.6 vs 8.7 tok/s); reading a prompt is fastest on all 8 (57 vs 44 tok/s). Korvy now uses different thread counts for each.</li>
+<li><strong>Re-reading the same prompt.</strong> Every request starts with the same ~650-token system prompt and examples. Korvy now reads it once, saves llama.cpp's state for it to disk (about 20 MB), and restores it in around 50 ms. To keep that prefix identical, the date moved out of the system prompt and into each question, and earlier turns are replayed exactly as sent, so follow-up questions reuse the cache too.</li>
+</ol>
+<p>After: first words in <strong>2.5–2.7 seconds</strong>, for first and follow-up questions alike. With Gemma 4 E2B it's 2.6–2.8 seconds, writing about 6 tokens a second. Loading the model still takes about 6 seconds, but that happens while you're still typing or talking.</p>
+<p>One model needed extra care: Qwen 3.5's hybrid layers can't be rewound part-way, so before each question Korvy reloads the saved prompt from disk instead (about 0.2 s). That took its first answer from 45 seconds to 6.6.</p>
+
+<h2>What didn't help</h2>
+<ul>
+<li><strong>A smaller quantization.</strong> Q4_0 instead of Q4_K_M was only about 5% faster. Not worth making people download gigabytes again.</li>
+<li><strong>Skipping weight repacking</strong> to load faster. Prompt reading got 2.3 times slower. Repacking stays, and happens at warm-up.</li>
+</ul>
+
+<h2>What I learned</h2>
+<ul>
+<li>Keep the model out of the launcher's process. Memory is the real limit on phones, not compute.</li>
+<li>Let code do what code can. The model is only for messy language.</li>
+<li>Constrain the output with a grammar. A 2B model is much more reliable when it can only answer one way.</li>
+<li>Know your cores. On big.LITTLE phones, more threads can be slower.</li>
+<li>Cache the fixed part of the prompt, and keep it byte-for-byte identical.</li>
+</ul>
+
+<h2>Try it</h2>
+<p>Korvy is free on <a href="https://play.google.com/store/apps/details?id=app.korvy.launcher">Google Play</a>, and the source is on <a href="https://github.com/korvy-app/korvy">GitHub</a> (GPLv3). The full model comparison is in <a href="https://github.com/korvy-app/korvy/blob/main/docs/models.md">docs/models.md</a>. I'd love to hear what you'd want an on-device assistant to do next.</p>
+</main>
+<footer>Korvy™ is open source (GPLv3). No ads, no tracking, no cookies, and this site has no analytics either. <a href="/privacy">Privacy policy</a> · <a href="https://github.com/korvy-app/korvy/issues">Report a bug</a> · <a href="mailto:support@korvy.app">support@korvy.app</a></footer></div></body></html>

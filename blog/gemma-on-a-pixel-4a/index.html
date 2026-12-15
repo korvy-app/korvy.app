@@ -26,14 +26,14 @@
 <h2>Rule 2: use less of the model</h2>
 <p>Small models are slow and sometimes wrong, so Korvy only asks the model when plain code can't do the job:</p>
 <ul>
-<li>Maths is always done in code. Small models get arithmetic wrong.</li>
+<li>Math is always done in code. Small models get arithmetic wrong.</li>
 <li>Common requests like "open camera", "timer 10 minutes" or "weather" are handled by a plain parser in milliseconds.</li>
 <li>For everything else, the model may only answer with a small JSON action like <code>{"action": "...", "arg": "..."}</code>, enforced by a llama.cpp grammar (GBNF). It can't ramble or invent a format.</li>
 <li>Results (weather, timers, messages) are written by code, not by a second pass through the model.</li>
 </ul>
 
 <h2>Choosing a model: 15 tested</h2>
-<p>I scored 15 small models on Korvy's real system prompt and grammar: 44 requests in English and Spanish, phrased the way people talk. "Right" meant the correct action <em>and</em> the key detail (who, where, what time). Speed comes from llama-bench on the 4a, using the same llama.cpp build as the app. Only models whose licence allows commercial use were considered. A few of the results:</p>
+<p>I scored 15 small models on Korvy's real system prompt and grammar: 44 requests in English and Spanish, phrased the way people talk. "Right" meant the correct action <em>and</em> the key detail (who, where, what time). Speed comes from llama-bench on the 4a, using the same llama.cpp build as the app. Only models whose license allows commercial use were considered. A few of the results:</p>
 <table>
 <tr><th>Model (4-bit)</th><th>Right (of 44)</th><th>Load</th><th>Read (tok/s)</th><th>Write (tok/s)</th></tr>
 <tr><td>Qwen 3.5 4B</td><td>42</td><td>20.4 s</td><td>19</td><td>3.2</td></tr>
